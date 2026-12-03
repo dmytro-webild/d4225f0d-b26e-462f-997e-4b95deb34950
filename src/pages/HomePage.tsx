@@ -339,9 +339,9 @@ export default function HomePage() {
               name: "Professional",
               price: "$1,299",
               period: "/month",
-              description: "Process high-velocity multi-family and commercial deal submissions.",
+              description: "Process high-velocity commercial real estate and industrial deal submissions.",
               features: [
-                "Multi-family and industrial modeling",
+                "CRE and C&I financial modeling",
                 "Custom debt yield and LTV rules",
                 "SOC2-compliant financial encryption",
                 "One-click credit committee packages",
