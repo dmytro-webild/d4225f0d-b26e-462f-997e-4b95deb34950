@@ -470,7 +470,7 @@ export default function HomePage() {
               imageAlt: "Portrait of confident business colleagues posing in office building. "
             },
             {
-              quote: "Wesley is the most consistent analytical tool we have deployed across our commercial credit department.",
+              quote: "Wes AI is the most consistent analytical tool we have deployed across our commercial credit department.",
               name: "Caleb Murphy",
               role: "Bank Director",
               metric: "75% faster",
