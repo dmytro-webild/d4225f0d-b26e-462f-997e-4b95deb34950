@@ -177,7 +177,7 @@ export default function HomePage() {
               text: "Accelerate commercial underwriting with Wes AI.",
               progress: 0.88,
               button: {
-                text: "Book a Demo",
+                text: "Submit a Deal",
                 href: "#contact"
               }
             }
