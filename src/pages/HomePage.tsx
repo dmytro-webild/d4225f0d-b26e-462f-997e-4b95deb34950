@@ -23,7 +23,7 @@ export default function HomePage() {
             text: "View features",
             href: "#services"
           }}
-          variant="board"
+          variant="overview"
           dashboard={{
             appName: "Wes AI",
             menuLabel: "Menu",
@@ -61,101 +61,114 @@ export default function HomePage() {
                 icon: "help"
               }
             ],
-            pageTitle: "Underwriting Pipeline",
+            pageTitle: "Underwriting Pipeline & Risk Analytics",
             greeting: "Welcome back, Ethan",
-            subline: "Wes analyzed 14 commercial deals today.",
+            subline: "Wes analyzed 14 commercial loan packages today with 99.4% precision.",
             stats: [
               {
-                label: "Underwrite Speed",
-                value: "+75%",
-                delta: "+75%",
-                points: [
-                  4,
-                  6,
-                  8,
-                  10,
-                  12,
-                  15,
-                  18,
-                  22
-                ]
+                label: "Underwritten Volume",
+                value: "$148.5M",
+                delta: "+28% YoY",
+                points: [42, 58, 75, 90, 115, 130, 148.5]
               },
               {
-                label: "Risk Accuracy",
-                value: "99%",
-                delta: "+12%",
-                points: [
-                  85,
-                  88,
-                  90,
-                  92,
-                  95,
-                  98,
-                  99,
-                  99
-                ]
+                label: "Avg Turnaround Time",
+                value: "3.8 hrs",
+                delta: "-85% turn",
+                points: [24, 18, 12, 8, 5, 4, 3.8]
+              },
+              {
+                label: "Avg DSCR Coverage",
+                value: "1.45x",
+                delta: "Low Risk",
+                points: [1.25, 1.28, 1.32, 1.38, 1.41, 1.45]
+              },
+              {
+                label: "AI Risk Accuracy",
+                value: "99.4%",
+                delta: "0 Breaches",
+                points: [95, 96, 97, 98, 99, 99.4]
               }
             ],
             chart: {
-              title: "Deal Volume",
+              title: "Commercial Loan Underwriting Volume ($M)",
               legend: [
-                "Processed",
-                "Target"
+                "Underwritten ($M)",
+                "Target ($M)"
               ],
               bars: [
                 {
                   label: "Jan",
-                  value: 42,
+                  value: 45,
                   target: 50
                 },
                 {
                   label: "Feb",
-                  value: 58,
-                  target: 60
+                  value: 62,
+                  target: 55
                 },
                 {
                   label: "Mar",
-                  value: 65,
-                  target: 60
+                  value: 78,
+                  target: 65
                 },
                 {
                   label: "Apr",
-                  value: 78,
-                  target: 70
+                  value: 95,
+                  target: 75
                 },
                 {
                   label: "May",
-                  value: 92,
-                  target: 80
+                  value: 120,
+                  target: 90
                 },
                 {
                   label: "Jun",
-                  value: 110,
-                  target: 90
+                  value: 148,
+                  target: 110
+                }
+              ]
+            },
+            trend: {
+              title: "Underwriting DSCR & Covenant Risk Trend",
+              labels: ["Q1 24", "Q2 24", "Q3 24", "Q4 24", "Q1 25", "Q2 25"],
+              series: [
+                {
+                  label: "Portfolio Avg DSCR (1.45x)",
+                  points: [1.28, 1.32, 1.36, 1.40, 1.43, 1.48]
+                },
+                {
+                  label: "Min Covenant Floor (1.25x)",
+                  points: [1.25, 1.25, 1.25, 1.25, 1.25, 1.25]
                 }
               ]
             },
             table: {
-              title: "Recent Underwrites",
+              title: "Live Commercial Underwriting Queue",
               columns: [
-                "Deal Name",
-                "Status"
+                "Deal & Asset Class",
+                "Underwriting Status"
               ],
               rows: [
                 {
                   title: "Apex Retail Plaza",
-                  meta: "$4.5M Commercial",
-                  value: "Approved today"
+                  meta: "$14.5M • Multi-Family",
+                  value: "Approved • DSCR 1.48x"
                 },
                 {
-                  title: "Beacon Logistics",
-                  meta: "$12.0M Refinance",
-                  value: "Risk scored"
+                  title: "Beacon Logistics Hub",
+                  meta: "$28.0M • Industrial Refi",
+                  value: "Memo Ready • DSCR 1.42x"
                 },
                 {
-                  title: "Crestview Medical",
-                  meta: "$8.2M Acquisition",
-                  value: "Docs verified"
+                  title: "Crestview Medical Center",
+                  meta: "$8.2M • Acquisition",
+                  value: "Risk Scored 98/100"
+                },
+                {
+                  title: "Harbor View Towers",
+                  meta: "$42.0M • Construction",
+                  value: "Docs Verified"
                 }
               ]
             },

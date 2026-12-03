@@ -77,8 +77,11 @@ const initials = (name: string) =>
     .join("")
     .toUpperCase();
 
-const linePath = (points: number[], max: number) =>
-  points.length < 2 ? "" : points.map((p, i) => `${i ? "L" : "M"}${((i / (points.length - 1)) * 100).toFixed(2)} ${(100 - (Math.max(0, p) / max) * 100).toFixed(2)}`).join(" ");
+const linePath = (points: number[] | undefined, max: number) => {
+  if (!points || points.length < 2) return "";
+  const safeMax = max > 0 ? max : 1;
+  return points.map((p, i) => `${i ? "L" : "M"}${((i / (points.length - 1)) * 100).toFixed(2)} ${(100 - (Math.max(0, p) / safeMax) * 100).toFixed(2)}`).join(" ");
+};
 
 const ICONS: Record<string, LucideIcon> = {
   overview: LayoutDashboard,
@@ -184,7 +187,7 @@ export default function HeroFluidDashboard({
   const mouseRotateY = useSpring(pointerX, { stiffness: 120, damping: 20, mass: 0.6 });
   const mouseRotateX = useSpring(pointerY, { stiffness: 120, damping: 20, mass: 0.6 });
   const winRef = useRef<HTMLDivElement>(null);
-  const fit = variant !== "overview";
+  const fit = true;
 
   useEffect(() => {
     const win = winRef.current;
@@ -224,7 +227,9 @@ export default function HeroFluidDashboard({
   const boardColumns = d.columns ?? [];
   const trend = d.trend;
   const series = trend?.series ?? [];
-  const trendTicks = axisTicks(Math.max(0, ...series.flatMap((s) => s.points)));
+  const allTrendPoints = series.flatMap((s) => s?.points ?? []);
+  const maxTrendPoint = allTrendPoints.length > 0 ? Math.max(0, ...allTrendPoints) : 1;
+  const trendTicks = axisTicks(maxTrendPoint);
   const trendMax = trendTicks[0] || 1;
   const trendLabels = trend?.labels ?? [];
   const nav = d.navItems ?? [];
@@ -486,7 +491,7 @@ export default function HeroFluidDashboard({
                                       ))}
                                     </div>
                                     <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible text-foreground">
-                                      {series[0].points.length > 1 && (
+                                      {series[0]?.points && series[0].points.length > 1 && (
                                         <motion.path
                                           d={`${linePath(series[0].points, trendMax)} L100 100 L0 100 Z`}
                                           fill="currentColor"
@@ -552,31 +557,31 @@ export default function HeroFluidDashboard({
                     )}
 
                     {variant === "overview" && stats.length > 0 && (
-                      <div className={`mb-3 grid gap-3 ${stats.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
-                        {stats.slice(0, 2).map((stat, i) => {
+                      <div className={`mb-3 grid gap-3 ${stats.length > 2 ? "grid-cols-2 lg:grid-cols-4" : stats.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+                        {stats.map((stat, i) => {
                           const [whole, cents] = splitValue(stat.value);
                           return (
-                            <motion.div key={`${stat.label}-${i}`} {...widget(1 + i)} className="rounded-[var(--radius)] border border-foreground/10 bg-card p-5">
-                              <div className="flex items-center justify-between gap-3">
+                            <motion.div key={`${stat.label}-${i}`} {...widget(1 + i)} className="rounded-[var(--radius)] border border-foreground/10 bg-card p-4">
+                              <div className="flex items-center justify-between gap-2">
                                 <p className="truncate text-[length:var(--text-small)] text-muted-foreground">{stat.label}</p>
                                 {stat.delta && (
                                   <motion.p
                                     initial={reduce ? false : { scale: 0.8, opacity: 0 }}
                                     animate={{ scale: 1, opacity: 1 }}
                                     transition={{ duration: base, ease, delay: settle + 0.6 + i * 0.08 }}
-                                    className="shrink-0 rounded-full bg-foreground/10 px-2 py-0.5 text-[length:var(--text-label)] tabular-nums"
+                                    className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-[length:var(--text-label)] font-medium text-accent tabular-nums"
                                   >
                                     {stat.delta}
                                   </motion.p>
                                 )}
                               </div>
-                              <div className="mt-4 flex items-end justify-between gap-4">
-                                <div className="flex whitespace-nowrap text-[length:var(--text-h2)] font-medium leading-none tracking-[-0.03em] tabular-nums">
+                              <div className="mt-3 flex items-end justify-between gap-2">
+                                <div className="flex whitespace-nowrap text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em] tabular-nums">
                                   <CountValue value={whole} delay={settle + 0.4 + i * 0.1} />
                                   {cents && <p className="text-muted-foreground">{cents}</p>}
                                 </div>
                                 {stat.points && stat.points.length > 1 && (
-                                  <svg aria-hidden="true" viewBox="0 0 100 40" preserveAspectRatio="none" className="h-9 w-[7.5rem] shrink-0 overflow-visible text-foreground">
+                                  <svg aria-hidden="true" viewBox="0 0 100 40" preserveAspectRatio="none" className="h-7 w-20 shrink-0 overflow-visible text-accent">
                                     <motion.path
                                       d={sparkPath(stat.points)}
                                       fill="none"
@@ -598,91 +603,190 @@ export default function HeroFluidDashboard({
                       </div>
                     )}
 
-                    {variant === "overview" && d.chart && bars.length > 0 && (
-                      <motion.div {...widget(3)} className="mb-3 rounded-[var(--radius)] border border-foreground/10 bg-card p-5">
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                          <p className="text-[length:var(--text-body)] font-medium">{d.chart.title}</p>
-                          {legend.length > 0 && (
-                            <div className="flex items-center gap-4 text-[length:var(--text-label)] text-muted-foreground">
-                              {legend.slice(0, 2).map((item, i) => (
-                                <div key={`${item}-${i}`} className="flex items-center gap-1.5">
-                                  <div aria-hidden="true" className={`size-2 rounded-sm ${i === 0 ? "bg-foreground" : "bg-foreground/25"}`} />
-                                  <p>{item}</p>
+                    {variant === "overview" && (d.chart || trend) && (
+                      <div className={`mb-3 grid gap-3 ${d.chart && trend ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1"}`}>
+                        {d.chart && bars.length > 0 && (
+                          <motion.div {...widget(3)} className="rounded-[var(--radius)] border border-foreground/10 bg-card p-4">
+                            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                              <p className="text-[length:var(--text-body)] font-medium">{d.chart.title}</p>
+                              {legend.length > 0 && (
+                                <div className="flex items-center gap-3 text-[length:var(--text-label)] text-muted-foreground">
+                                  {legend.slice(0, 2).map((item, i) => (
+                                    <div key={`${item}-${i}`} className="flex items-center gap-1.5">
+                                      <div aria-hidden="true" className={`size-2.5 rounded-sm ${i === 0 ? "bg-accent" : "bg-foreground/20"}`} />
+                                      <p>{item}</p>
+                                    </div>
+                                  ))}
                                 </div>
-                              ))}
+                              )}
                             </div>
-                          )}
-                        </div>
-                        <div className="mt-5 flex gap-4">
-                          <div className="flex h-[11rem] flex-col justify-between text-right text-[length:var(--text-label)] leading-none text-muted-foreground tabular-nums">
-                            {ticks.map((tick, i) => (
-                              <p key={`${tick}-${i}`}>{compact.format(tick)}</p>
-                            ))}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex h-[11rem] items-end gap-3">
-                              {bars.map((bar, i) => (
-                                <div key={`${bar.label}-${i}`} className="relative h-full min-w-0 flex-1">
-                                  {bar.target !== undefined && (
-                                    <motion.div
-                                      initial={reduce ? false : { scaleY: 0 }}
-                                      animate={{ scaleY: 1 }}
-                                      transition={{ duration: slow, ease, delay: settle + 0.45 + i * 0.06 }}
-                                      style={{ height: `${(bar.target / max) * 100}%` } as CSSProperties}
-                                      className="absolute inset-x-0 bottom-0 origin-bottom rounded-md bg-foreground/20"
-                                    />
-                                  )}
-                                  <motion.div
-                                    initial={reduce ? false : { scaleY: 0 }}
-                                    animate={{ scaleY: 1 }}
-                                    transition={{ duration: slow, ease, delay: settle + 0.6 + i * 0.06 }}
-                                    style={{ height: `${(bar.value / max) * 100}%` } as CSSProperties}
-                                    className="absolute inset-x-0 bottom-0 origin-bottom rounded-md bg-foreground"
-                                  />
+                            <div className="mt-4 flex gap-3">
+                              <div className="flex h-[10rem] flex-col justify-between text-right text-[length:var(--text-label)] leading-none text-muted-foreground tabular-nums">
+                                {ticks.map((tick, i) => (
+                                  <p key={`${tick}-${i}`}>{compact.format(tick)}</p>
+                                ))}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex h-[10rem] items-end gap-2.5">
+                                  {bars.map((bar, i) => (
+                                    <div key={`${bar.label}-${i}`} className="relative h-full min-w-0 flex-1">
+                                      {bar.target !== undefined && (
+                                        <motion.div
+                                          initial={reduce ? false : { scaleY: 0 }}
+                                          animate={{ scaleY: 1 }}
+                                          transition={{ duration: slow, ease, delay: settle + 0.45 + i * 0.06 }}
+                                          style={{ height: `${(bar.target / max) * 100}%` } as CSSProperties}
+                                          className="absolute inset-x-0 bottom-0 origin-bottom rounded-md bg-foreground/15"
+                                        />
+                                      )}
+                                      <motion.div
+                                        initial={reduce ? false : { scaleY: 0 }}
+                                        animate={{ scaleY: 1 }}
+                                        transition={{ duration: slow, ease, delay: settle + 0.6 + i * 0.06 }}
+                                        style={{ height: `${(bar.value / max) * 100}%` } as CSSProperties}
+                                        className="absolute inset-x-0 bottom-0 origin-bottom rounded-md bg-accent"
+                                      />
+                                    </div>
+                                  ))}
                                 </div>
-                              ))}
+                                <div className="mt-2.5 flex gap-2.5">
+                                  {bars.map((bar, i) => (
+                                    <p key={`${bar.label}-${i}`} className="min-w-0 flex-1 truncate text-center text-[length:var(--text-label)] text-muted-foreground">
+                                      {bar.label}
+                                    </p>
+                                  ))}
+                                </div>
+                              </div>
                             </div>
-                            <div className="mt-3 flex gap-3">
-                              {bars.map((bar, i) => (
-                                <p key={`${bar.label}-${i}`} className="min-w-0 flex-1 truncate text-center text-[length:var(--text-label)] text-muted-foreground">
-                                  {bar.label}
-                                </p>
-                              ))}
+                          </motion.div>
+                        )}
+
+                        {trend && series.length > 0 && (
+                          <motion.div {...widget(4)} className="rounded-[var(--radius)] border border-foreground/10 bg-card p-4">
+                            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                              <p className="text-[length:var(--text-body)] font-medium">{trend.title}</p>
+                              <div className="flex flex-wrap items-center gap-3 text-[length:var(--text-label)] text-muted-foreground">
+                                {series.map((s, i) => (
+                                  <div key={`${s.label}-${i}`} className="flex items-center gap-1.5">
+                                    <div aria-hidden="true" className={`h-0.5 w-3 rounded-full ${i === 0 ? "bg-accent" : "bg-foreground/40"}`} />
+                                    <p>{s.label}</p>
+                                  </div>
+                                ))}
+                              </div>
                             </div>
-                          </div>
-                        </div>
-                      </motion.div>
+                            <div className="mt-4 flex gap-3">
+                              <div className="flex h-[10rem] flex-col justify-between text-right text-[length:var(--text-label)] leading-none text-muted-foreground tabular-nums">
+                                {trendTicks.map((tick, i) => (
+                                  <p key={`${tick}-${i}`}>{compact.format(tick)}</p>
+                                ))}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="relative h-[10rem]">
+                                  <div aria-hidden="true" className="absolute inset-0 flex flex-col justify-between">
+                                    {trendTicks.map((tick, i) => (
+                                      <div key={`${tick}-${i}`} className="h-px bg-foreground/[0.06]" />
+                                    ))}
+                                  </div>
+                                  <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible text-accent">
+                                    {series[0]?.points && series[0].points.length > 1 && (
+                                      <motion.path
+                                        d={`${linePath(series[0].points, trendMax)} L100 100 L0 100 Z`}
+                                        fill="currentColor"
+                                        fillOpacity={0.12}
+                                        initial={reduce ? false : { opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        transition={{ duration: slow, ease, delay: settle + 0.9 }}
+                                      />
+                                    )}
+                                    {series.map((s, i) => (
+                                      <motion.path
+                                        key={`${s.label}-${i}`}
+                                        d={linePath(s.points, trendMax)}
+                                        fill="none"
+                                        stroke={i === 0 ? "var(--color-accent, #0d9488)" : "rgba(244, 244, 245, 0.4)"}
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        vectorEffect="non-scaling-stroke"
+                                        initial={reduce ? false : { pathLength: 0 }}
+                                        animate={{ pathLength: 1 }}
+                                        transition={{ duration: slow * 1.3, ease, delay: settle + 0.5 + i * 0.12 }}
+                                      />
+                                    ))}
+                                  </svg>
+                                </div>
+                                {trendLabels.length > 0 && (
+                                  <div className="mt-2.5 flex justify-between gap-2">
+                                    {trendLabels.map((label, i) => (
+                                      <p key={`${label}-${i}`} className="truncate text-[length:var(--text-label)] text-muted-foreground">
+                                        {label}
+                                      </p>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </div>
                     )}
 
                     {variant === "overview" && d.table && rows.length > 0 && (
-                      <motion.div {...widget(4)} className="rounded-[var(--radius)] border border-foreground/10 bg-card">
-                        <p className="px-5 pb-3 pt-5 text-[length:var(--text-body)] font-medium">{d.table.title}</p>
+                      <motion.div {...widget(5)} className="rounded-[var(--radius)] border border-foreground/10 bg-card">
+                        <div className="flex items-center justify-between border-b border-foreground/10 px-5 pb-3 pt-4">
+                          <p className="text-[length:var(--text-body)] font-medium">{d.table.title}</p>
+                          <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[length:var(--text-label)] font-medium text-accent">
+                            Live Queue
+                          </span>
+                        </div>
                         {columns.length > 0 && (
-                          <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] border-t border-foreground/10 px-5 py-2.5 text-[length:var(--text-label)] text-muted-foreground">
+                          <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] bg-foreground/[0.02] px-5 py-2 text-[length:var(--text-label)] font-medium text-muted-foreground">
                             <p>{columns[0]}</p>
                             {columns[1] && <p>{columns[1]}</p>}
                           </div>
                         )}
-                        {rows.map((row, i) => (
-                          <motion.div
-                            key={`${row.title}-${i}`}
-                            initial={reduce ? false : { opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: base, ease, delay: settle + 0.7 + i * 0.08 }}
-                            className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center border-t border-foreground/10 px-5 py-3"
-                          >
-                            <div className="flex min-w-0 items-center gap-3">
-                              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground/[0.07]">
-                                <p className="text-[length:var(--text-label)] font-medium">{row.title.charAt(0)}</p>
+                        {rows.map((row, i) => {
+                          const isApproved = row.value?.toLowerCase().includes("approved");
+                          const isMemo = row.value?.toLowerCase().includes("memo");
+                          const isScored = row.value?.toLowerCase().includes("scored");
+
+                          return (
+                            <motion.div
+                              key={`${row.title}-${i}`}
+                              initial={reduce ? false : { opacity: 0, y: 8 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: base, ease, delay: settle + 0.7 + i * 0.08 }}
+                              className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center border-t border-foreground/10 px-5 py-3"
+                            >
+                              <div className="flex min-w-0 items-center gap-3">
+                                <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                                  <FileText size={14} />
+                                </div>
+                                <div className="min-w-0">
+                                  <p className="truncate text-[length:var(--text-small)] font-medium">{row.title}</p>
+                                  {row.meta && <p className="truncate text-[length:var(--text-label)] text-muted-foreground">{row.meta}</p>}
+                                </div>
                               </div>
-                              <div className="min-w-0">
-                                <p className="truncate text-[length:var(--text-small)]">{row.title}</p>
-                                {row.meta && <p className="truncate text-[length:var(--text-label)] text-muted-foreground">{row.meta}</p>}
-                              </div>
-                            </div>
-                            {row.value && <p className="truncate text-[length:var(--text-small)] tabular-nums">{row.value}</p>}
-                          </motion.div>
-                        ))}
+                              {row.value && (
+                                <div className="flex items-center gap-2">
+                                  <span
+                                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[length:var(--text-label)] font-medium tabular-nums ${
+                                      isApproved
+                                        ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/20"
+                                        : isMemo
+                                        ? "bg-teal-500/15 text-teal-300 border border-teal-500/20"
+                                        : isScored
+                                        ? "bg-sky-500/15 text-sky-300 border border-sky-500/20"
+                                        : "bg-foreground/10 text-muted-foreground"
+                                    }`}
+                                  >
+                                    {row.value}
+                                  </span>
+                                </div>
+                              )}
+                            </motion.div>
+                          );
+                        })}
                       </motion.div>
                     )}
                   </div>
