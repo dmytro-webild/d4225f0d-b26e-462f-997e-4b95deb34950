@@ -271,10 +271,10 @@ export default function HomePage() {
             {
               title: "Deal Flow",
               heading: "Seamless alignment across loan teams.",
-              description: "Keep underwriters, bankers, and credit committees synchronized with automated workflow tracking and task handoffs.",
+              description: "Keep underwriters, brokers, and credit committees synchronized with automated workflow tracking and task handoffs.",
               points: [
                 "Underwriter task assignment",
-                "Banker status updates",
+                "Broker status updates",
                 "Committee voting tracking"
               ],
               panel: {
@@ -339,9 +339,9 @@ export default function HomePage() {
               name: "Professional",
               price: "$1,299",
               period: "/month",
-              description: "Process high-velocity commercial real estate and industrial deal submissions.",
+              description: "Process high-velocity multi-family and commercial deal submissions.",
               features: [
-                "CRE and C&I financial modeling",
+                "Multi-family and industrial modeling",
                 "Custom debt yield and LTV rules",
                 "SOC2-compliant financial encryption",
                 "One-click credit committee packages",
