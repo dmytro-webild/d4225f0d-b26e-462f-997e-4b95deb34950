@@ -342,6 +342,7 @@ export default function HomePage() {
               period: "/month",
               description: "Process high-velocity commercial real estate and industrial deal submissions.",
               features: [
+                "Manage up to five active loans per month",
                 "CRE and C&I financial modeling",
                 "Custom debt yield and LTV rules",
                 "SOC2-compliant financial encryption",
