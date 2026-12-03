@@ -511,6 +511,14 @@ export default function HomePage() {
             {
               question: "What financial documents can Wes parse?",
               answer: "Wes processes tax returns, operating statements, rent rolls, personal financial statements, and appraisals in seconds."
+            },
+            {
+              question: "What happens if a document has low scan quality or handwriting?",
+              answer: "Wes flags low-confidence sections for human review while extracting clear fields, ensuring 100% accuracy across every underwriting file."
+            },
+            {
+              question: "Is technical support provided during onboarding?",
+              answer: "Yes, every account includes dedicated onboarding support, custom workflow setup, and ongoing technical assistance for your underwriting team."
             }
           ]}
           contactCard={{
