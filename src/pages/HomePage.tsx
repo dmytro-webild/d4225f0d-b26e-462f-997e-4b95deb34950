@@ -323,7 +323,7 @@ export default function HomePage() {
               period: "/month",
               description: "Standardize credit reviews while cutting turn times significantly.",
               features: [
-                "Mange up to three active loans per month",
+                "Manage up to three active loans per month",
                 "Eliminate document transcription errors",
                 "24/7 automated deal package ingestion",
                 "Institutional credit memo output",
