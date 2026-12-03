@@ -446,7 +446,7 @@ export default function HomePage() {
               imageAlt: "young businessman happy expression"
             },
             {
-              quote: "The speed and accuracy we get from Wesley let us scale portfolio size without rushing underwriting.",
+              quote: "The speed and accuracy we get from Wes AI let us scale portfolio size without rushing underwriting.",
               name: "Jessica Walsh",
               role: "Head of Lending",
               metric: "99% accuracy",
