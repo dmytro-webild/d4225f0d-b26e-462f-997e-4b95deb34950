@@ -274,7 +274,7 @@ export default function HomePage() {
               description: "Keep underwriters, bankers, and credit committees synchronized with automated workflow tracking and task handoffs.",
               points: [
                 "Underwriter task assignment",
-                "Broker status updates",
+                "Banker status updates",
                 "Committee voting tracking"
               ],
               panel: {
