@@ -116,7 +116,7 @@ export default function PricingFluidPlans({
               key={`${plan.name}-${index}`}
               initial={reduce ? false : "hide"}
               whileInView="show"
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              viewport={{ once: true, margin: "0px 0px 0px 0px" }}
               className="kit-card flex min-w-0 flex-col p-3"
             >
               <motion.div
