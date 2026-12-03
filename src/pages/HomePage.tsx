@@ -534,24 +534,8 @@ export default function HomePage() {
           messageLabel="Message"
           submitText="Schedule a demo"
           variant="reply"
-          avatars={[
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/displeased-frowning-grimacing-young-man_176420-17951.jpg",
-              imageAlt: "Displeased frowning and grimacing young man",
-              initials: "EH"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/elegant-executive-with-tablet_1098-3805.jpg",
-              imageAlt: "Elegant executive with the tablet",
-              initials: "JW"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/young-beautiful-brunette-business-girl-hoping-holding-jaws-biting-lip_176420-9952.jpg",
-              imageAlt: "Young beautiful brunette business girl hoping holding jaws biting lip .",
-              initials: "LO"
-            }
-          ]}
-          note="Replies within 2 hours"
+          avatars={[]}
+          note=""
           successText="Demo request sent successfully."
           sendingText="Scheduling demo..."
           errorText="Submission failed. Try again."
