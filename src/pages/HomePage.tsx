@@ -366,7 +366,8 @@ export default function HomePage() {
                 "Custom credit policy configuration",
                 "Dedicated deal team onboarding",
                 "Institutional security compliance",
-                "Full loan origination integration"
+                "Full loan origination integration",
+                "Dedicated account representative"
               ],
               button: {
                 text: "Contact sales",
