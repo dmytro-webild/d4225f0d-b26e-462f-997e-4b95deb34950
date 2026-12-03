@@ -147,7 +147,7 @@ export default function Layout() {
               href: "#"
             }
           ]}
-          copyright="© 2026 Wes AI Technologies Inc. All rights reserved."
+          copyright="© 2026 Wes AI powered by Occident Capital Advisors, LLC. All rights reserved."
           successText="Subscribed"
           sendingText="Sending..."
           errorText="Not sent, please try again"
