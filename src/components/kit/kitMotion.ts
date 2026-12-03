@@ -93,9 +93,22 @@ export const readKitMotion = (element?: Element | null): KitMotion => {
 };
 
 export const useKitMotion = (): KitMotion => {
-  const [motion, setMotion] = useState<KitMotion>(FALLBACK);
+  const [motion, setMotion] = useState<KitMotion>(() => readKitMotion());
   useEffect(() => {
-    setMotion(readKitMotion());
+    const next = readKitMotion();
+    setMotion((prev) => {
+      if (
+        prev.fast === next.fast &&
+        prev.base === next.base &&
+        prev.slow === next.slow &&
+        prev.distance === next.distance &&
+        prev.ease.join(",") === next.ease.join(",") &&
+        prev.easeInOut.join(",") === next.easeInOut.join(",")
+      ) {
+        return prev;
+      }
+      return next;
+    });
   }, []);
   return motion;
 };
