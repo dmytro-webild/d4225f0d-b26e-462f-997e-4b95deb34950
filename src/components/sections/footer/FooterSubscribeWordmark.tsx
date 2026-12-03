@@ -64,11 +64,9 @@ export default function FooterSubscribeWordmark({
             <a href="#" aria-label={brand} className="flex items-center gap-3 text-foreground">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-black">
                 <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 fill-current">
-                  <circle cx="10" cy="4.5" r="2" />
-                  <circle cx="10" cy="15.5" r="2" />
-                  <circle cx="4.5" cy="10" r="2" />
-                  <circle cx="15.5" cy="10" r="2" />
-                  <circle cx="10" cy="10" r="1.6" />
+                  <rect x="1" y="1" width="7.5" height="7.5" rx="1.5" />
+                  <rect x="1" y="11.5" width="7.5" height="7.5" rx="1.5" />
+                  <rect x="11.5" y="11.5" width="7.5" height="7.5" rx="1.5" />
                 </svg>
               </div>
               <p className="text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em]">{brand}</p>
