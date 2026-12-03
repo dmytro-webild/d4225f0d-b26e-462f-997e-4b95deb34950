@@ -88,6 +88,11 @@ const ContactFluidForm = ({
     transition: { duration: base, ease, delay },
   });
 
+  const hasContent =
+    (variant === "reply" && ((avatars && avatars.length > 0) || Boolean(note))) ||
+    (variant === "calendar" && (Boolean(calendar.title) || (calendar.days && calendar.days.length > 0) || (calendar.slots && calendar.slots.length > 0) || Boolean(calendar.buttonText))) ||
+    (variant === "status" && (Boolean(status.online) || Boolean(status.responseValue) || (status.queue && status.queue.length > 0)));
+
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
@@ -138,7 +143,8 @@ const ContactFluidForm = ({
               <motion.div style={reduce ? undefined : { y: drift }} className="absolute inset-x-0 -inset-y-[6%] will-change-transform">
                 <FluidPanel seed={120} imageSrc={imageSrc} imageAlt={imageAlt} className="h-full w-full" />
               </motion.div>
-              <div className="absolute inset-0 flex items-center justify-center p-4">
+              {hasContent && (
+                <div className="absolute inset-0 flex items-center justify-center p-4">
                 <motion.div
                   variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: base, ease, delay: 0.2, delayChildren: 0.3, staggerChildren: 0.06 } } }}
                   className={cn(
@@ -225,6 +231,7 @@ const ContactFluidForm = ({
                   )}
                 </motion.div>
               </div>
+              )}
             </motion.div>
           </motion.div>
         </div>
