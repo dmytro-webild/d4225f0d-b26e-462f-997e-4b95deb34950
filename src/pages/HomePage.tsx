@@ -271,7 +271,7 @@ export default function HomePage() {
             {
               title: "Deal Flow",
               heading: "Seamless alignment across loan teams.",
-              description: "Keep underwriters, brokers, and credit committees synchronized with automated workflow tracking and task handoffs.",
+              description: "Keep underwriters, bankers, and credit committees synchronized with automated workflow tracking and task handoffs.",
               points: [
                 "Underwriter task assignment",
                 "Broker status updates",
