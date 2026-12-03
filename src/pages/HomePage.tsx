@@ -315,7 +315,7 @@ export default function HomePage() {
           label="Core Benefits"
           title="Scale deal volume without scaling headcount"
           mutedTitle="without extra headcount"
-          description="Standardize your credit reviews while cutting turn times across multi-family and commercial deal packages."
+          description="Standardize your credit reviews while cutting turn times across Commercial Real Estate and C&I deal packages."
           items={[
             {
               name: "Core Plan",
