@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
@@ -15,7 +15,7 @@ type FooterSubscribeWordmarkProps = {
   errorText?: string;
   columns?: Column[];
   socials?: Link[];
-  copyright?: string;
+  copyright?: ReactNode;
   className?: string;
 };
 
