@@ -154,7 +154,7 @@ export default function Layout() {
                 href="https://occidentcapitaladvisors.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-foreground"
+                className="underline transition-colors hover:text-foreground"
               >
                 Occident Capital Advisors, LLC
               </a>
