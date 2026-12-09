@@ -156,7 +156,7 @@ export default function Layout() {
                 rel="noopener noreferrer"
                 className="underline transition-colors hover:text-foreground"
               >
-                Occident Capital Advisors, LLC
+                Occident Capital Advisors
               </a>
               . All rights reserved.
             </>
